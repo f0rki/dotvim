@@ -91,8 +91,7 @@ let g:vimtex_quickfix_mode = '2'
 " okular seems to work fine though
 let g:vimtex_view_method = "general"
 let g:vimtex_view_general_viewer = 'okular'
-let g:vimtex_view_general_options = '--unique file:@pdf\#src:@line@tex'
-
+" let g:vimtex_view_general_options = '--unique file:@pdf\#src:@line@tex'
 
 " configure ALE fixers
 let b:ale_fixers = ['trim_whitespace', 'remove_trailing_lines', 'latexindent']

@@ -225,7 +225,7 @@ end, bufopts)
 -- local lsp_cmp_capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
 
 -- initialize the lsps
-local enabled_lsps = { "clangd", "pyright", "ruff", "dprint", "lua_ls" }
+local enabled_lsps = { "clangd", "pyright", "ruff", "dprint", "lua_ls", "tinymist" }
 -- do not explictely setup "rust_analyzer" lsp -> this is done with rustaceanvim
 
 -- use null_ls to integrate calling common tools via the LSP interface
