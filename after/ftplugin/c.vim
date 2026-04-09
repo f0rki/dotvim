@@ -7,3 +7,7 @@ let b:ale_linters = ['clangcheck', 'cppcheck', 'flawfinder']
 let b:ale_fixers = ['trim_whitespace', 'remove_trailing_lines', 'clang-format']
 "let b:ale_fix_on_save = 1
 let g:ale_c_parse_compile_commands = 1
+
+if has('nvim')
+    lua vim.treesitter.start()
+endif

@@ -14,8 +14,8 @@ return {
     { "nvim-telescope/telescope-ui-select.nvim" },
     { "folke/todo-comments.nvim" },
 
-    { "nvim-treesitter/nvim-treesitter",            build = ":TSUpdate" },
-    { "nvim-treesitter/nvim-treesitter-textobjects" },
+    { "nvim-treesitter/nvim-treesitter",            build = ":TSUpdate", lazy = false },
+    -- { "nvim-treesitter/nvim-treesitter-textobjects", lazy = false },
     { "m-demare/hlargs.nvim" },
 
     { "rickhowe/diffchar.vim" },

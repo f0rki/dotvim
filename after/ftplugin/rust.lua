@@ -13,3 +13,5 @@ vim.keymap.set(
     end,
     { silent = true, buffer = bufnr }
 )
+
+vim.treesitter.start()

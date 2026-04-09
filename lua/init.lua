@@ -1,40 +1,44 @@
 require("lualine").setup({
-    options = {
-        -- theme = "material-nvim",
-        --theme = "github",
-        theme = "onedark",
-    },
-    sections = {
-        lualine_a = { "mode" },
-        lualine_b = { "branch" },
-        lualine_c = { "filename" },
-        lualine_x = { { "diagnostics", sources = { "nvim_lsp", "nvim_diagnostic", "ale" } } },
-        lualine_y = { "encoding", "fileformat", "filetype" },
-        lualine_z = { "location" },
-    },
-    extensions = { "fzf", "fugitive" },
+	options = {
+		-- theme = "material-nvim",
+		--theme = "github",
+		theme = "onedark",
+	},
+	sections = {
+		lualine_a = { "mode" },
+		lualine_b = { "branch" },
+		lualine_c = { "filename" },
+		lualine_x = { { "diagnostics", sources = { "nvim_lsp", "nvim_diagnostic" } } },
+		lualine_y = { "encoding", "fileformat", "filetype" },
+		lualine_z = { "location" },
+	},
+	extensions = { "fzf", "fugitive" },
 })
 
 require("Comment").setup()
 
 require("telescope").setup({
-    defaults = {
-        layout_strategy = "vertical",
-        layout_config = {
-            vertical = {
-                width = 0.97,
-                height = 0.95,
-                preview_height = 0.7,
-            },
-        },
-        -- borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
-    },
+	defaults = {
+		layout_strategy = "vertical",
+		layout_config = {
+			vertical = {
+				width = 0.97,
+				height = 0.95,
+				preview_height = 0.7,
+			},
+		},
+		-- borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
+        preview = {
+            -- see https://github.com/nvim-telescope/telescope.nvim/issues/3487
+            treesitter = false,
+        }
+	},
 
-    extensions = {
-        ["ui-select"] = {
-            require("telescope.themes").get_dropdown({}),
-        },
-    },
+	extensions = {
+		["ui-select"] = {
+			require("telescope.themes").get_dropdown({}),
+		},
+	},
 })
 require("telescope").load_extension("ui-select")
 
@@ -48,59 +52,83 @@ vim.keymap.set("n", "<leader>q", telescope_builtin.grep_string, { desc = "Telesc
 -- vim.keymap.set('n', '<leader>h', telescope_builtin.help_tags, { desc = 'Telescope help tags' })
 
 vim.api.nvim_create_user_command("Rg", function(opts)
-    -- Get the argument passed to the command
-    local search_term = opts.args
-    -- Call telescope's grep_string with the provided search term
-    require("telescope.builtin").grep_string({ search = search_term })
+	-- Get the argument passed to the command
+	local search_term = opts.args
+	-- Call telescope's grep_string with the provided search term
+	require("telescope.builtin").grep_string({ search = search_term })
 end, { nargs = 1 })
 
--- treesitter stuff
+-----------------------------------------------------------
+-- nvim-treesitter stuff - only on the compat master branch
+-----------------------------------------------------------
 -- require('nvim-treesitter.install'.compilers = { 'gcc' }
-require("nvim-treesitter.configs").setup({
-    highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-        -- vimtex recommends disabling tree-sitter for latex
-        -- disable = { "latex" },
-        disable = { "latex", "Makefile" },
-        -- make sure a bunch of useful ones are installed all the time
-        ensure_installed = {
-            "lua",
-            "rust",
-            "c",
-            "cpp",
-            "bash",
-            "markdown",
-            "make",
-            "python",
-        },
-    },
-})
+-- require("nvim-treesitter.configs").setup({
+--     highlight = {
+--         enable = true,
+--         additional_vim_regex_highlighting = false,
+--         -- vimtex recommends disabling tree-sitter for latex
+--         -- disable = { "latex" },
+--         disable = { "latex", "Makefile" },
+--         -- make sure a bunch of useful ones are installed all the time
+--         ensure_installed = {
+--             "lua",
+--             "rust",
+--             "c",
+--             "cpp",
+--             "bash",
+--             "markdown",
+--             "make",
+--             "python",
+--         },
+--     },
+-- })
 
--- auto-install TS parsers on first open of unknown
-local ask_install = {}
-function _G.ensure_treesitter_language_installed()
-    local parsers = require("nvim-treesitter.parsers")
-    local lang = parsers.get_buf_lang()
-    if parsers.get_parser_configs()[lang] and not parsers.has_parser(lang) and ask_install[lang] ~= false then
-        vim.schedule_wrap(function()
-            vim.ui.select(
-                { "yes", "no" },
-                { prompt = "Install tree-sitter parsers for " .. lang .. "?" },
-                function(item)
-                    if item == "yes" or item == "y" then
-                        vim.cmd("TSInstall " .. lang)
-                    elseif item == "no" then
-                        ask_install[lang] = false
-                    end
-                end
-            )
-        end)()
-    end
-end
+-- TODO: auto-install TS parsers on first open of unknown
+-- local ask_install = {}
+-- function _G.ensure_treesitter_language_installed()
+--     local parsers = require("nvim-treesitter.parsers")
+--     local lang = parsers.get_buf_lang()
+--     if parsers.get_parser_configs()[lang] and not parsers.has_parser(lang) and ask_install[lang] ~= false then
+--         vim.schedule_wrap(function()
+--             vim.ui.select(
+--                 { "yes", "no" },
+--                 { prompt = "Install tree-sitter parsers for " .. lang .. "?" },
+--                 function(item)
+--                     if item == "yes" or item == "y" then
+--                         vim.cmd("TSInstall " .. lang)
+--                     elseif item == "no" then
+--                         ask_install[lang] = false
+--                     end
+--                 end
+--             )
+--         end)()
+--     end
+-- end
+--
+-- vim.cmd([[autocmd FileType * :lua ensure_treesitter_language_installed()]])
+-----------------------------------------------------------
+-- nvim-treesitter for the latest main branch
+-----------------------------------------------------------
+local treesitter_enabled_langs = {
+	"lua",
+	"rust",
+	"c",
+	"cpp",
+	"bash",
+	"markdown",
+	"make",
+	"python",
+}
+require("nvim-treesitter").install(treesitter_langs)
 
-vim.cmd([[autocmd FileType * :lua ensure_treesitter_language_installed()]])
-----------
+-- vim.api.nvim_create_autocmd('FileType' {
+--     pattern = {'<filetype'},
+--     callback = function(ev) 
+--         vim.treesitter.start() 
+--     end,
+-- })
+
+-----------------------------------------------------------
 
 -- highlight function args using treesitter
 require("hlargs").setup()
@@ -113,24 +141,24 @@ local luasnip = require("luasnip")
 -- http://lua-users.org/wiki/FileInputOutput
 -- see if the file exists
 function file_exists(file)
-    local f = io.open(file, "rb")
-    if f then
-        f:close()
-    end
-    return f ~= nil
+	local f = io.open(file, "rb")
+	if f then
+		f:close()
+	end
+	return f ~= nil
 end
 
 -- get all lines from a file, returns an empty
 -- list/table if the file does not exist
 function lines_from(file)
-    if not file_exists(file) then
-        return {}
-    end
-    local lines = {}
-    for line in io.lines(file) do
-        lines[#lines + 1] = string.gsub(line, "%s+", "")
-    end
-    return lines
+	if not file_exists(file) then
+		return {}
+	end
+	local lines = {}
+	for line in io.lines(file) do
+		lines[#lines + 1] = string.gsub(line, "%s+", "")
+	end
+	return lines
 end
 
 -------
@@ -197,17 +225,17 @@ vim.keymap.set("n", "<localleader>c", vim.lsp.buf.code_action, bufopts)
 vim.keymap.set("n", "<space>ca", vim.lsp.buf.code_action, bufopts)
 
 vim.keymap.set("n", "<localleader>f", function()
-    vim.lsp.buf.format({ async = true })
+	vim.lsp.buf.format({ async = true })
 end, bufopts)
 vim.keymap.set("n", "<F3>", function()
-    vim.lsp.buf.format({ async = true })
+	vim.lsp.buf.format({ async = true })
 end, bufopts)
 
 -- TODO: wut are these?
 vim.keymap.set("n", "<space>wa", vim.lsp.buf.add_workspace_folder, bufopts)
 vim.keymap.set("n", "<space>wr", vim.lsp.buf.remove_workspace_folder, bufopts)
 vim.keymap.set("n", "<space>wl", function()
-    print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+	print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 end, bufopts)
 
 -- TODO: LLM assistant?
@@ -231,33 +259,33 @@ local enabled_lsps = { "clangd", "pyright", "ruff", "dprint", "lua_ls", "tinymis
 -- use null_ls to integrate calling common tools via the LSP interface
 local null_ls = require("null-ls")
 null_ls.setup({
-    sources = {
-        -- null_ls.builtins.code_actions.shellcheck,
-        null_ls.builtins.diagnostics.fish,
-        null_ls.builtins.formatting.stylua,
-        null_ls.builtins.formatting.clang_format,
-        -- null_ls.builtins.formatting.bibclean,
+	sources = {
+		-- null_ls.builtins.code_actions.shellcheck,
+		null_ls.builtins.diagnostics.fish,
+		null_ls.builtins.formatting.stylua,
+		null_ls.builtins.formatting.clang_format,
+		-- null_ls.builtins.formatting.bibclean,
 
-        null_ls.builtins.formatting.alejandra,
+		null_ls.builtins.formatting.alejandra,
 
-        null_ls.builtins.diagnostics.todo_comments,
+		null_ls.builtins.diagnostics.todo_comments,
 
-        -- python
-        -- null_ls.builtins.diagnostics.ruff,
-        null_ls.builtins.diagnostics.pylint,
-        null_ls.builtins.formatting.isort,
-        null_ls.builtins.formatting.black,
-    },
+		-- python
+		-- null_ls.builtins.diagnostics.ruff,
+		null_ls.builtins.diagnostics.pylint,
+		null_ls.builtins.formatting.isort,
+		null_ls.builtins.formatting.black,
+	},
 })
 
 -- configure capabilities for all lsps
 vim.lsp.config("*", {
-    -- TODO:
-    -- capabilities = lsp_cmp_capabilities,
+	-- TODO:
+	-- capabilities = lsp_cmp_capabilities,
 })
 
 for _, lsp in pairs(enabled_lsps) do
-    vim.lsp.enable(lsp)
+	vim.lsp.enable(lsp)
 end
 
 -- pretty list of LSP reported issues
