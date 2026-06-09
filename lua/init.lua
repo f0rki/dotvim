@@ -15,8 +15,6 @@ require("lualine").setup({
 	extensions = { "fzf", "fugitive" },
 })
 
-require("Comment").setup()
-
 require("telescope").setup({
 	defaults = {
 		layout_strategy = "vertical",

@@ -38,8 +38,6 @@ return {
     -- view diagnostics
     { "folke/trouble.nvim" },
 
-    { "numToStr/Comment.nvim" },
-
     -- latex
     { "lervag/vimtex" },
     -- TODO: checkout the texlab lsp implementation; seems to require tectonic though
