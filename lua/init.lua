@@ -26,10 +26,10 @@ require("telescope").setup({
 			},
 		},
 		-- borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
-        preview = {
-            -- see https://github.com/nvim-telescope/telescope.nvim/issues/3487
-            treesitter = false,
-        }
+		preview = {
+			-- see https://github.com/nvim-telescope/telescope.nvim/issues/3487
+			treesitter = false,
+		},
 	},
 
 	extensions = {
@@ -121,8 +121,8 @@ require("nvim-treesitter").install(treesitter_langs)
 
 -- vim.api.nvim_create_autocmd('FileType' {
 --     pattern = {'<filetype'},
---     callback = function(ev) 
---         vim.treesitter.start() 
+--     callback = function(ev)
+--         vim.treesitter.start()
 --     end,
 -- })
 
@@ -251,7 +251,7 @@ end, bufopts)
 -- local lsp_cmp_capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
 
 -- initialize the lsps
-local enabled_lsps = { "clangd", "pyright", "ruff", "dprint", "lua_ls", "tinymist" }
+local enabled_lsps = { "clangd", "zuban", "ruff", "dprint", "lua_ls", "tinymist" }
 -- do not explictely setup "rust_analyzer" lsp -> this is done with rustaceanvim
 
 -- use null_ls to integrate calling common tools via the LSP interface
