@@ -114,10 +114,11 @@ local treesitter_enabled_langs = {
 	"cpp",
 	"bash",
 	"markdown",
-	"make",
 	"python",
+	"make",
 }
-require("nvim-treesitter").install(treesitter_langs)
+-- TODO: why doesn't this work anymore???
+-- require("nvim-treesitter").install(treesitter_enabled_langs)
 
 -- vim.api.nvim_create_autocmd('FileType' {
 --     pattern = {'<filetype'},
