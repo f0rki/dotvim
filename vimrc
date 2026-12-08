@@ -456,12 +456,14 @@ endfunction
 "endif
 
 
-
-au VimEnter,BufWinEnter,BufRead,BufNewFile *.just setlocal filetype=make
-au VimEnter,BufWinEnter,BufRead,BufNewFile justfile setlocal filetype=make
-au VimEnter,BufWinEnter,BufRead,BufNewFile Justfile setlocal filetype=make
-au VimEnter,BufWinEnter,BufRead,BufNewFile .justfile setlocal filetype=make
-au VimEnter,BufWinEnter,BufRead,BufNewFile .Justfile setlocal filetype=make
+" legacy if there is no native Justfile highlighting, but with recent editors
+" that isn't needed anymore:
+"
+"au VimEnter,BufWinEnter,BufRead,BufNewFile *.just setlocal filetype=make
+"au VimEnter,BufWinEnter,BufRead,BufNewFile justfile setlocal filetype=make
+"au VimEnter,BufWinEnter,BufRead,BufNewFile Justfile setlocal filetype=make
+"au VimEnter,BufWinEnter,BufRead,BufNewFile .justfile setlocal filetype=make
+"au VimEnter,BufWinEnter,BufRead,BufNewFile .Justfile setlocal filetype=make
 
 
 """ load lua config
